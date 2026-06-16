@@ -22,6 +22,11 @@ Pdirs 	:= Base Boundary AmrCore
 ifeq ($(USE_PARTICLES),TRUE)
     Pdirs += Particle
 endif
+
+ifeq ($(DO_CLEM_PARTICLE),TRUE)
+    Pdirs += Particle
+endif
+
 Ppack	+= $(foreach dir, $(Pdirs), $(AMREX_HOME)/Src/$(dir)/Make.package)
 
 include $(Ppack)

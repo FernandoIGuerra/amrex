@@ -196,12 +196,10 @@ FabArrayBase::define (const BoxArray&            bxs,
     n_grow = ngrow;
     n_comp = nvar;
     n_filled = IntVect(0);
-
     boxarray = bxs;
 
     BL_ASSERT(dm.ProcessorMap().size() == bxs.size());
     distributionMap = dm;
-
     indexArray = distributionMap.getIndexArray();
     ownership = distributionMap.getOwnerShip();
 }

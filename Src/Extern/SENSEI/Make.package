@@ -31,6 +31,16 @@ ifeq ($(USE_SENSEI_INSITU),TRUE)
                                 AMReX_AmrParticleDataAdaptor.H \
                                 AMReX_AmrParticleDataAdaptorI.H
   endif
+
+  ifeq ($(DO_CLEM_PARTICLE), TRUE)
+    C$(SENSEI_INSITU)_headers += AMReX_ParticleInSituBridge.H \
+                                AMReX_AmrParticleInSituBridge.H \
+                                AMReX_ParticleDataAdaptor.H \
+                                AMReX_ParticleDataAdaptorI.H \
+                                AMReX_AmrParticleDataAdaptor.H \
+                                AMReX_AmrParticleDataAdaptorI.H
+  endif
+
 endif
 
 VPATH_LOCATIONS += $(AMREX_HOME)/Src/Extern/SENSEI

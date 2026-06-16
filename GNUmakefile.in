@@ -8,6 +8,10 @@ ifeq ($(USE_CUDA),TRUE)
 endif
 
 Pdirs := Base AmrCore Amr Boundary
+ifeq($(DO_CLEM_PARTICLE), TRUE)
+   Pdirs += Particle
+endif
+
 ifeq ($(USE_PARTICLES),TRUE)
     Pdirs += Particle
    ifeq ($(USE_FORTRAN_INTERFACE),TRUE)
